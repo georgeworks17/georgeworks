@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Services | GeorgeWorks</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">GeorgeWorks</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <h1>Services</h1>
+    <p>Browse available digital & ICT services</p>
+  </section>
+
+  <!-- SERVICES GRID -->
+   <section class="service-submission">
+  <h2>Submit Your Service</h2>
+  <p>Fill out the form below to get your service listed on GeorgeWorks.</p>
+
+  <form
+    class="submission-form"
+    action="https://formsubmit.co/georgeworks.contact@gmail.com"
+    method="POST"
+  >
+    <input type="text" name="name" placeholder="Your name / Business" required>
+    <input type="email" name="email" placeholder="Your email" required>
+    <input type="text" name="title" placeholder="Service Title" required>
+    <input type="text" name="category" placeholder="Category (e.g. Design)" required>
+    <textarea name="description" placeholder="Short description of your service" required></textarea>
+
+    <!-- Hidden form settings -->
+    <input type="hidden" name="_subject" value="New service submission">
+    <input type="hidden" name="_captcha" value="false">
+
+    <button type="submit">Submit Service</button>
+  </form>
+</section>
+<!-- Confirmation message -->
+    <p id="confirmationMessage" style="display:none; color:green; margin-top:15px;">
+      ✅ Your service submission was received! We will review it shortly.
+    </p>
+  </div>
+</section>
+   <div class="search-bar">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search services..."
+    onkeyup="searchServices()"
+  >
+</div>
+
+  <div class="filter-bar">
+  <button onclick="filterServices('All')">All</button>
+  <button onclick="filterServices('Development')">Development</button>
+  <button onclick="filterServices('Design')">Design</button>
+  <button onclick="filterServices('Media')">Media</button>
+  <button onclick="filterServices('Marketing')">Marketing</button>
+  <button onclick="filterServices('ICT')">ICT</button>
+</div>
+ 
+  <section class="services-container" id="servicesContainer">
+    <!-- Cards will load here -->
+  </section>
+
+  <!-- CTA -->
+  <section class="services-cta">
+    <h2>Offer a Service?</h2>
+    <p>Get your service listed on GeorgeWorks.</p>
+    <a href="contact.html" class="cta-button">List Your Service</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 GeorgeWorks. All rights reserved.</p>
+  </footer>
+
+  <script src="services-data.js"></script>
+  <script src="services-render.js"></script>
+<script>
+  // Get the form and confirmation message elements
+  const serviceForm = document.getElementById("serviceForm");
+  const confirmationMessage = document.getElementById("confirmationMessage");
+
+  // Listen for the form submission
+  serviceForm.addEventListener("submit", function(event) {
+    // Show the confirmation message
+    confirmationMessage.style.display = "block";
+
+    // Optional: hide the form to prevent duplicates
+    // serviceForm.style.display = "none";
+
+    // The form will still submit to FormSubmit normally
+  });
+</script>
+
+</body>
+</html>
+
